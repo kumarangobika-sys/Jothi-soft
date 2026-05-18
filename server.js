@@ -175,6 +175,10 @@ app.post('/api/matching', async (req, res) => {
 });
 
 const PORT = process.env.PORT || 3501;
-app.listen(PORT, () => {
-  console.log(`Jothi-Soft Backend running on http://localhost:${PORT}`);
-});
+if (process.env.NODE_ENV !== 'production') {
+  app.listen(PORT, () => {
+    console.log(`Jothi-Soft Backend running on http://localhost:${PORT}`);
+  });
+}
+
+module.exports = app;

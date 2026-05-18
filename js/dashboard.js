@@ -1,3 +1,8 @@
+// ── API BASE CONFIGURATION FOR LOCAL vs DEPLOYED ───────────────────
+const API_BASE = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
+  ? 'http://localhost:3501'
+  : '';
+
 // ── SESSION & PROFILE BINDING ─────────────────────────────────────
 (function(){
   if(window.location.pathname.includes('dashboard')){
@@ -195,7 +200,7 @@ async function calcPanchang(){
   resDiv.innerHTML = '<div style="text-align:center;padding:20px;color:var(--gold)">⏳ கணக்கிடப்படுகிறது...</div>';
   
   try {
-    const response = await fetch('http://localhost:3501/api/panchang', {
+    const response = await fetch(`${API_BASE}/api/panchang`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ date, place })
@@ -237,7 +242,7 @@ async function genJathagam(){
   resDiv.innerHTML = '<div style="text-align:center;padding:20px;color:var(--gold)">⏳ கணக்கிடப்படுகிறது...</div>';
 
   try {
-    const response = await fetch('http://localhost:3501/api/jathagam', {
+    const response = await fetch(`${API_BASE}/api/jathagam`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ date, time, place })
@@ -276,7 +281,7 @@ async function calcStarMatch(){
   resDiv.innerHTML = '<div style="text-align:center;padding:20px;color:var(--gold)">⏳ பொருத்தம் சரிபார்க்கப்படுகிறது...</div>';
   
   try {
-    const response = await fetch('http://localhost:3501/api/matching', {
+    const response = await fetch(`${API_BASE}/api/matching`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ boyStar, boyPada, girlStar, girlPada })

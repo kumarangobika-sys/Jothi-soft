@@ -5,7 +5,10 @@ async function askAstrologer(message) {
     const profileStr = localStorage.getItem('js_profile');
     const profile = profileStr ? JSON.parse(profileStr) : null;
 
-    const response = await fetch("http://localhost:3501/api/chat", {
+    const API_BASE = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
+      ? 'http://localhost:3501'
+      : '';
+    const response = await fetch(`${API_BASE}/api/chat`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json"
