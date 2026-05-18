@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0"/>
+  <meta name="theme-color" content="#7c3aed"/>
+  <title>Jothi-Soft | Get Started</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <style>
+    .onboard-page{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;flex-direction:column}
+    .onboard-card{background:rgba(10,8,30,0.88);backdrop-filter:blur(30px);border:1px solid rgba(124,58,237,0.25);border-radius:28px;padding:30px 26px;box-shadow:0 20px 80px rgba(0,0,0,0.7),inset 0 1px 0 rgba(255,255,255,0.06);position:relative;overflow:hidden;width:100%;max-width:420px}
+    .onboard-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,#7c3aed,#f5c518,#00d4ff,transparent)}
+    .onboard-title{font-size:22px;font-weight:800;margin-bottom:6px;text-align:center;background:linear-gradient(135deg,#f5c518,#7c3aed);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    .onboard-sub{font-size:13px;color:var(--text-muted);margin-bottom:24px;text-align:center}
+    .input-group{margin-bottom:16px}
+    .input-label{display:block;font-size:12px;font-weight:600;color:var(--text-secondary);margin-bottom:6px;text-transform:uppercase;letter-spacing:0.5px}
+    .input-wrap{position:relative}
+    .input-wrap input,.input-wrap select{width:100%;padding:14px 16px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:12px;color:var(--text-primary);font-family:'Outfit',sans-serif;font-size:15px;outline:none;transition:all 0.3s}
+    .input-wrap input:focus,.input-wrap select:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(124,58,237,0.2)}
+    .input-wrap select option{background:#0a0820}
+    .btn-glow{width:100%;padding:16px;margin-top:10px}
+    
+    .planet-deco{position:fixed;border-radius:50%;pointer-events:none;animation:planet-float 10s ease-in-out infinite alternate}
+    .planet-1{width:220px;height:220px;background:radial-gradient(circle at 35% 35%,#7c3aed,#1a0040);top:-50px;right:-50px;opacity:0.3;filter:blur(2px)}
+    @keyframes planet-float{from{transform:translateY(0) rotate(0deg)}to{transform:translateY(20px) rotate(5deg)}}
+  </style>
+</head>
+<body>
+<canvas id="starfield"></canvas>
+<div class="planet-deco planet-1"></div>
+
+<div class="page onboard-page">
+  <div class="onboard-card">
+    <div class="onboard-title">✨ Get Started</div>
+    <div class="onboard-sub">உங்கள் ஜாதக விவரங்களை ஒரு முறை மட்டும் உள்ளிடவும், பின் தானாகவே அனைத்து அம்சங்களும் இயங்கும்!</div>
+
+    <form id="onboardForm" onsubmit="saveProfile(event)">
+      <div class="input-group">
+        <label class="input-label">👤 பெயர் (Name)</label>
+        <div class="input-wrap">
+          <input type="text" id="ob_name" placeholder="உங்கள் பெயர்" required/>
+        </div>
+      </div>
+      <div class="input-group">
+        <label class="input-label">📅 பிறந்த தேதி (DOB)</label>
+        <div class="input-wrap">
+          <input type="date" id="ob_dob" required/>
+        </div>
+      </div>
+      <div class="input-group">
+        <label class="input-label">⏰ பிறந்த நேரம் (Time)</label>
+        <div class="input-wrap">
+          <input type="time" id="ob_time" required/>
+        </div>
+      </div>
+      <div class="input-group">
+        <label class="input-label">📍 பிறந்த இடம் (Place)</label>
+        <div class="input-wrap">
+          <input type="text" id="ob_place" placeholder="Chennai" required/>
+        </div>
+      </div>
+      <div class="input-group">
+        <label class="input-label">⚧ பாலினம் (Gender)</label>
+        <div class="input-wrap">
+          <select id="ob_gender" required>
+            <option value="M">ஆண் (Male)</option>
+            <option value="F">பெண் (Female)</option>
+          </select>
+        </div>
+      </div>
+      <button type="submit" class="btn-glow btn-primary">உள்ளே செல்லுங்கள் 🚀</button>
+    </form>
+  </div>
+</div>
+
+<script src="js/stars.js"></script>
+<script>
+  function saveProfile(e) {
+    e.preventDefault();
+    const profile = {
+      name: document.getElementById('ob_name').value,
+      dob: document.getElementById('ob_dob').value,
+      time: document.getElementById('ob_time').value,
+      place: document.getElementById('ob_place').value,
+      gender: document.getElementById('ob_gender').value
+    };
+    
+    // Save to local storage for now (later Supabase)
+    localStorage.setItem('js_profile', JSON.stringify(profile));
+    
+    // Animate and redirect
+    document.querySelector('.onboard-card').style.transform = 'scale(0.95)';
+    document.querySelector('.onboard-card').style.opacity = '0';
+    setTimeout(() => {
+      window.location.href = 'dashboard.html';
+    }, 400);
+  }
+</script>
+</body>
+</html>

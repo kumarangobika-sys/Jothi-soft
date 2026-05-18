@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0"/>
+  <meta name="theme-color" content="#7c3aed"/>
+  <title>Jothi-Soft | Dashboard</title>
+  <link rel="manifest" href="manifest.json"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="css/dashboard.css"/>
+</head>
+<body>
+<canvas id="starfield"></canvas>
+<div class="nebula-bg">
+  <div class="nebula-orb"></div>
+  <div class="nebula-orb"></div>
+  <div class="nebula-orb"></div>
+</div>
+
+<!-- HEADER -->
+<header class="header" id="header">
+  <div class="header-inner">
+    <div class="header-brand">
+      <div class="header-logo">🔯</div>
+      <div class="header-info">
+        <div class="header-name">Jothi-Soft</div>
+        <div class="header-phone">📞 9176264555</div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="lang-btn" id="langBtn" onclick="toggleLang()">
+        <span id="langLabel">🌐 தமிழ்</span>
+      </button>
+      <button class="logout-btn" onclick="logout()" title="Logout">⏻</button>
+    </div>
+  </div>
+</header>
+
+<!-- USER CARD -->
+<section class="section-pad">
+  <div class="user-card glass-card">
+    <div class="user-card-left">
+      <div class="user-greeting" id="greet">🌞 மதிய வணக்கம்,</div>
+      <div class="user-name" id="userName">Maya</div>
+      <div class="user-mobile" id="userMobile">📱 9345851195</div>
+    </div>
+    <div class="user-card-right">
+      <div class="plan-badge">👑 திட்டம்</div>
+      <div class="plan-duration" id="planDur">3 months</div>
+      <div class="expiry-badge">📅 Exp: <span id="planExp">27 Jun 26</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- DESKTOP SCROLL NAV -->
+<section class="section-pad section-pad--sm">
+  <div class="desktop-nav-card glass-card">
+    <div class="desktop-nav-header">
+      <span class="desktop-nav-label">🖥️ Desktop மென்பொருளில்:</span>
+      <button class="btn-gold btn-glow btn-sm" onclick="openModal('payModal')">பேயா-டேட்டா</button>
+    </div>
+    <div class="scroll-tabs">
+      <button class="scroll-tab active">⚡ விரைவில்</button>
+      <button class="scroll-tab">💎 அதிர்ஷ்ட ரத்தினங்கள்</button>
+      <button class="scroll-tab">📅 பஞ்சாங்கம் 1950–2100</button>
+      <button class="scroll-tab">🔭 KP ஜோதிடம்</button>
+      <button class="scroll-tab">📜 வாக்கியம்</button>
+      <button class="scroll-tab">🔢 ஜாம்ஸ் எண்கணிதம்</button>
+      <button class="scroll-tab">🎯 சோழிய பிரச்னை</button>
+      <button class="scroll-tab">🪬 உயர்நிலை</button>
+    </div>
+  </div>
+</section>
+
+<!-- LIVE PANCHANG BANNER -->
+<section class="section-pad section-pad--sm">
+  <div class="live-banner glass-card" onclick="openFeature('panchang')">
+    <div class="live-banner-icon">⚙️</div>
+    <div class="live-banner-text">
+      <div class="live-banner-title">தின பஞ்சாங்கம் <span class="badge badge-live">LIVE</span></div>
+      <div class="live-banner-sub">இந்தியாவிற்கு மட்டும் துல்லியமானது</div>
+    </div>
+    <div class="live-banner-arrow">→</div>
+  </div>
+</section>
+
+<!-- JATHAGAM SECTION -->
+<section class="section-pad">
+  <div class="section-card glass-card">
+    <div class="section-header">
+      <span class="section-icon" style="color:#9d5cf5">🌙</span>
+      <span class="section-title">ஜாதகம் &amp; பலன்கள்</span>
+    </div>
+    <div class="features-grid">
+      <div class="feat-item" onclick="openFeature('jathagam')">
+        <div class="feat-icon-wrap" style="--c:#9d5cf5">
+          <span class="feat-icon">🌙</span>
+          <span class="feat-tag badge badge-premium">அந்தரம்-சூட்சும</span>
+        </div>
+        <div class="feat-name">ஜாதகம்</div>
+        <div class="feat-sub">கோவில் pdf</div>
+      </div>
+      <div class="feat-item" onclick="openFeature('jathagam-pdf')">
+        <div class="feat-icon-wrap" style="--c:#f5c518">
+          <span class="feat-icon">📄</span>
+          <span class="feat-tag badge badge-gold">ஒருபக்கம் PDF</span>
+        </div>
+        <div class="feat-name">ஜாதகம் PDF</div>
+        <div class="feat-sub">பிரிண்ட்செய்ய</div>
+      </div>
+      <div class="feat-item" onclick="openFeature('jathaga-palan')">
+        <div class="feat-icon-wrap" style="--c:#00d4ff">
+          <span class="feat-icon">👁️</span>
+          <span class="feat-tag badge badge-gold">பலன் சுருக்கமாக</span>
+        </div>
+        <div class="feat-name">ஜாதக பலன்</div>
+        <div class="feat-sub">விரிவானது</div>
+      </div>
+      <div class="feat-item" onclick="openFeature('full-jathagam')">
+        <div class="feat-icon-wrap" style="--c:#7c3aed">
+          <span class="feat-icon">📚</span>
+          <span class="feat-tag badge badge-gold">புத்தகம் PDF</span>
+        </div>
+        <div class="feat-name">முழு ஜாதகம்</div>
+        <div class="feat-sub"></div>
+      </div>
+      <div class="feat-item" onclick="openFeature('rasi-palan')">
+        <div class="feat-icon-wrap" style="--c:#4c1d95">
+          <span class="feat-icon">🌙</span>
+          <span class="feat-tag badge badge-gold">ராசி பலன்</span>
+        </div>
+        <div class="feat-name">அட்வான்ஸ் ராசி பெயர்ச்சி பலன்</div>
+        <div class="feat-sub"></div>
+      </div>
+      <div class="feat-item" onclick="openFeature('dina-masa')">
+        <div class="feat-icon-wrap" style="--c:#f72585">
+          <span class="feat-icon">📅</span>
+          <span class="feat-tag badge badge-gold">ராசிபலன் ADV</span>
+        </div>
+        <div class="feat-name">தின-மாத பெயர்ச்சி பலன்</div>
+        <div class="feat-sub"></div>
+      </div>
+      <div class="feat-item" onclick="openFeature('baby-names')">
+        <div class="feat-icon-wrap" style="--c:#ff6b2b">
+          <span class="feat-icon">👶</span>
+          <span class="feat-tag badge badge-premium">PREMIUM</span>
+        </div>
+        <div class="feat-name">குழந்தை பெயர்கள்</div>
+        <div class="feat-sub"></div>
+      </div>
+      <div class="feat-item" onclick="openFeature('jathagam-az')">
+        <div class="feat-icon-wrap" style="--c:#06d6a0">
+          <span class="feat-icon">🗂️</span>
+          <span class="feat-tag badge badge-gold">ஜாதகம் A-Z</span>
+        </div>
+        <div class="feat-name">ஜாதகம்</div>
+        <div class="feat-sub">தசாபுக்தி</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PANCHANG SECTION -->
+<section class="section-pad">
+  <div class="section-card glass-card">
+    <div class="section-header">
+      <span class="section-icon" style="color:#f5c518">☀️</span>
+      <span class="section-title">பஞ்சாங்கம் &amp; முகூர்த்தம்</span>
+    </div>
+    <div class="features-grid">
+      <div class="feat-item" onclick="openFeature('muhurtham')">
+        <div class="feat-icon-wrap" style="--c:#f5c518">
+          <span class="feat-icon">🔔</span>
+        </div>
+        <div class="feat-name">சுப முகூர்த்தம்</div>
+      </div>
+      <div class="feat-item" onclick="openFeature('holidays')">
+        <div class="feat-icon-wrap" style="--c:#f5c518">
+          <span class="feat-icon">🎁</span>
+        </div>
+        <div class="feat-name">பண்டிகை விடுமுறை நாட்கள்</div>
+      </div>
+      <div class="feat-item" onclick="openFeature('monthly-panchangam')">
+        <div class="feat-icon-wrap" style="--c:#f5c518">
+          <span class="feat-icon">📋</span>
+          <span class="feat-tag badge badge-new">NEW</span>
+        </div>
+        <div class="feat-name">மாத பஞ்சாங்கம்</div>
+      </div>
+      <div class="feat-item" onclick="openFeature('panchangam-adv')">
+        <div class="feat-icon-wrap" style="--c:#f5c518">
+          <span class="feat-icon">🕐</span>
+          <span class="feat-tag badge badge-new">NEW</span>
+        </div>
+        <div class="feat-name">பஞ்சாங்கம் அட்வான்ஸ்</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARRIAGE MATCHING -->
+<section class="section-pad">
+  <div class="section-card glass-card">
+    <div class="section-header">
+      <span class="section-icon" style="color:#f72585">💗</span>
+      <span class="section-title">திருமண பொருத்தம்</span>
+    </div>
+    <div class="features-grid">
+      <div class="feat-item" onclick="openFeature('star-match')">
+        <div class="feat-icon-wrap" style="--c:#f72585">
+          <span class="feat-icon">⭐</span>
+        </div>
+        <div class="feat-name">நட்சத்திர பொருத்தம்</div>
+      </div>
+      <div class="feat-item" onclick="openFeature('jathaga-match')">
+        <div class="feat-icon-wrap" style="--c:#f72585">
+          <span class="feat-icon">♀♂</span>
+        </div>
+        <div class="feat-name">ஜாதக பொருத்தம்</div>
+      </div>
+      <div class="feat-item" onclick="openFeature('jathaga-match-pro')">
+        <div class="feat-icon-wrap" style="--c:#f72585">
+          <span class="feat-icon">💍</span>
+          <span class="feat-tag badge badge-pro">PRO</span>
+        </div>
+        <div class="feat-name">ஜாதக பொருத்தம்</div>
+      </div>
+      <div class="feat-item" onclick="openFeature('compatible-stars')">
+        <div class="feat-icon-wrap" style="--c:#f72585">
+          <span class="feat-icon">✅</span>
+        </div>
+        <div class="feat-name">பொருத்தம் உள்ள நட்சத்திரம்</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRASNAM SECTION -->
+<section class="section-pad">
+  <div class="section-card glass-card">
+    <div class="section-header">
+      <span class="section-icon" style="color:#ff6b2b">🎯</span>
+      <span class="section-title">பிரசன்னம் &amp; சாஸ்திரம்</span>
+    </div>
+    <div class="features-grid">
+      <div class="feat-item" onclick="openFeature('jamakol')">
+        <div class="feat-icon-wrap" style="--c:#ff6b2b">
+          <span class="feat-icon">⌛</span>
+          <span class="feat-tag badge badge-new">NEW</span>
+        </div>
+        <div class="feat-name">ஜாமக்கோள்</div>
+      </div>
+      <div class="feat-item" onclick="openFeature('prasanna-jathagam')">
+        <div class="feat-icon-wrap" style="--c:#ff6b2b">
+          <span class="feat-icon">✡️</span>
+        </div>
+        <div class="feat-name">பிரசன்ன ஜாதகம்</div>
+      </div>
+      <div class="feat-item" onclick="openFeature('clock-prasnam')">
+        <div class="feat-icon-wrap" style="--c:#ff6b2b">
+          <span class="feat-icon">🕐</span>
+        </div>
+        <div class="feat-name">கடிகார பிரசன்னம்</div>
+      </div>
+      <div class="feat-item" onclick="openFeature('panjapakshi')">
+        <div class="feat-icon-wrap" style="--c:#ff6b2b">
+          <span class="feat-icon">🕊️</span>
+        </div>
+        <div class="feat-name">பஞ்சபட்சி</div>
+      </div>
+      <div class="feat-item" onclick="openFeature('palli-palan1')">
+        <div class="feat-icon-wrap" style="--c:#ff6b2b">
+          <span class="feat-icon">🦎</span>
+        </div>
+        <div class="feat-name">பல்லி பலன் 1</div>
+      </div>
+      <div class="feat-item" onclick="openFeature('palli-palan2')">
+        <div class="feat-icon-wrap" style="--c:#ff6b2b">
+          <span class="feat-icon">🐾</span>
+        </div>
+        <div class="feat-name">பல்லி பலன் 2</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NUMEROLOGY SECTION -->
+<section class="section-pad">
+  <div class="section-card glass-card">
+    <div class="section-header">
+      <span class="section-icon" style="color:#00b4d8">🔢</span>
+      <span class="section-title">எண்கணிதம் &amp; வாஸ்து</span>
+    </div>
+    <div class="features-grid">
+      <div class="feat-item" onclick="openFeature('name-number')">
+        <div class="feat-icon-wrap" style="--c:#00b4d8">
+          <span class="feat-icon">🅰️</span>
+        </div>
+        <div class="feat-name">பெயர் எண்</div>
+      </div>
+      <div class="feat-item" onclick="openFeature('date-number')">
+        <div class="feat-icon-wrap" style="--c:#00b4d8">
+          <span class="feat-icon">🔢</span>
+        </div>
+        <div class="feat-name">தேதி எண்</div>
+      </div>
+      <div class="feat-item" onclick="openFeature('age-calc')">
+        <div class="feat-icon-wrap" style="--c:#00b4d8">
+          <span class="feat-icon">🎂</span>
+        </div>
+        <div class="feat-name">வயது கணக்கிட</div>
+      </div>
+      <div class="feat-item" onclick="openFeature('vastu-days')">
+        <div class="feat-icon-wrap" style="--c:#00b4d8">
+          <span class="feat-icon">🧭</span>
+        </div>
+        <div class="feat-name">வாஸ்து நாட்கள்</div>
+      </div>
+      <div class="feat-item" onclick="openFeature('maneyadi')">
+        <div class="feat-icon-wrap" style="--c:#00b4d8">
+          <span class="feat-icon">🏠</span>
+        </div>
+        <div class="feat-name">மனையடி</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SPECIAL DAYS SECTION -->
+<section class="section-pad" style="padding-bottom:100px">
+  <div class="section-card glass-card">
+    <div class="section-header">
+      <span class="section-icon" style="color:#06d6a0">📆</span>
+      <span class="section-title">விசேஷ நாட்கள் &amp; விரதங்கள் (1 வருடம்)</span>
+    </div>
+    <div class="features-grid">
+      <div class="feat-item" onclick="openFeature('agni-star')">
+        <div class="feat-icon-wrap" style="--c:#ff4d00">
+          <span class="feat-icon">🔥</span>
+        </div>
+        <div class="feat-name">அக்னி நட்சத்திரம்</div>
+      </div>
+      <div class="feat-item" onclick="openFeature('amavasai')">
+        <div class="feat-icon-wrap" style="--c:#444">
+          <span class="feat-icon">🌑</span>
+        </div>
+        <div class="feat-name">அமாவாசை</div>
+      </div>
+      <div class="feat-item" onclick="openFeature('pournami')">
+        <div class="feat-icon-wrap" style="--c:#f5c518">
+          <span class="feat-icon">🌕</span>
+        </div>
+        <div class="feat-name">பௌர்ணமி</div>
+      </div>
+      <div class="feat-item" onclick="openFeature('sashti')">
+        <div class="feat-icon-wrap" style="--c:#7c3aed">
+          <span class="feat-icon">🕉️</span>
+        </div>
+        <div class="feat-name">சஷ்டி</div>
+      </div>
+      <div class="feat-item" onclick="openFeature('ashtami')">
+        <div class="feat-icon-wrap" style="--c:#6b21a8">
+          <span class="feat-icon">🏰</span>
+        </div>
+        <div class="feat-name">அஷ்டமி/நவமி</div>
+      </div>
+      <div class="feat-item" onclick="openFeature('krithigai')">
+        <div class="feat-icon-wrap" style="--c:#f72585">
+          <span class="feat-icon">⭐</span>
+        </div>
+        <div class="feat-name">கிருத்திகை</div>
+      </div>
+      <div class="feat-item" onclick="openFeature('uthiram')">
+        <div class="feat-icon-wrap" style="--c:#06d6a0">
+          <span class="feat-icon">✳️</span>
+        </div>
+        <div class="feat-name">உத்திரம்</div>
+      </div>
+      <div class="feat-item" onclick="openFeature('chandrashtamam')">
+        <div class="feat-icon-wrap" style="--c:#555">
+          <span class="feat-icon">⚠️</span>
+          <span class="feat-tag badge badge-new">NEW</span>
+        </div>
+        <div class="feat-name">சந்திராஷ்டமம்</div>
+      </div>
+      <div class="feat-item" onclick="openFeature('thanishta')">
+        <div class="feat-icon-wrap" style="--c:#00d4ff">
+          <span class="feat-icon">🌙</span>
+          <span class="feat-tag badge badge-new">NEW</span>
+        </div>
+        <div class="feat-name">தனிஷ்டா பஞ்சமி</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav">
+  <button class="bnav-btn active" onclick="scrollTo(0,0)">
+    <span class="bnav-icon">🏠</span>
+    <span class="bnav-label">முகப்பு</span>
+  </button>
+  <button class="bnav-btn" onclick="openFeature('panchang')">
+    <span class="bnav-icon">📅</span>
+    <span class="bnav-label">பஞ்சாங்கம்</span>
+  </button>
+  <button class="bnav-btn" onclick="openFeature('jathagam')">
+    <span class="bnav-icon">🌙</span>
+    <span class="bnav-label">ஜாதகம்</span>
+  </button>
+  <button class="bnav-btn" onclick="openModal('profileModal')">
+    <span class="bnav-icon">👤</span>
+    <span class="bnav-label">கணக்கு</span>
+  </button>
+</nav>
+
+<!-- FEATURE MODAL -->
+<div class="modal-overlay" id="featureModal" onclick="closeModal('featureModal')">
+  <div class="modal-card glass-card" onclick="event.stopPropagation()">
+    <div class="modal-top-bar"></div>
+    <div class="modal-header">
+      <div class="modal-title" id="modalTitle">Feature</div>
+      <button class="modal-close" onclick="closeModal('featureModal')">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<!-- PROFILE MODAL -->
+<div class="modal-overlay" id="profileModal" onclick="closeModal('profileModal')">
+  <div class="modal-card glass-card" onclick="event.stopPropagation()">
+    <div class="modal-top-bar"></div>
+    <div class="modal-header">
+      <div class="modal-title">👤 கணக்கு விவரம்</div>
+      <button class="modal-close" onclick="closeModal('profileModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="profile-info">
+        <div class="profile-avatar">🔯</div>
+        <div class="profile-detail"><strong id="pName">Maya</strong></div>
+        <div class="profile-detail">📱 <span id="pMobile">9345851195</span></div>
+        <div class="profile-detail">👑 திட்டம்: <span id="pPlan" style="color:var(--gold)">3 months</span></div>
+        <div class="profile-detail">📅 காலாவதி: <span id="pExp" style="color:var(--green)">27 Jun 26</span></div>
+        <button class="btn-glow btn-primary" style="width:100%;margin-top:20px" onclick="logout()">🚪 வெளியேறு</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- AI ASTROLOGER CHAT UI -->
+<button class="ai-fab" onclick="openModal('chatModal')">🔮</button>
+
+<div class="modal-overlay" id="chatModal" onclick="closeModal('chatModal')">
+  <div class="modal-card glass-card" style="height: 80vh; display: flex; flex-direction: column;" onclick="event.stopPropagation()">
+    <div class="modal-top-bar"></div>
+    <div class="modal-header">
+      <div class="modal-title">🔮 AI ஜோதிடர் (Groq Llama3)</div>
+      <button class="modal-close" onclick="closeModal('chatModal')">✕</button>
+    </div>
+    <div class="modal-body" style="flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 10px;" id="chatBody">
+      <div class="chat-bubble ai">வணக்கம்! நான் உங்கள் AI ஜோதிடர். உங்கள் பிறந்த நேரம், ராசி, நட்சத்திரம் அல்லது கிரக நிலைகள் பற்றி என்னிடம் கேட்கலாம். (Hi! I am your AI Astrologer. Ask me anything.)</div>
+    </div>
+    <div style="padding: 15px; border-top: 1px solid rgba(255,255,255,0.05); display: flex; gap: 10px; background: rgba(0,0,0,0.3);">
+      <input type="text" id="chatInput" placeholder="உங்கள் கேள்வியை கேட்கவும்..." style="flex: 1; padding: 12px; border-radius: 12px; border: 1px solid rgba(124,58,237,0.3); background: rgba(255,255,255,0.05); color: #fff; outline: none;" onkeypress="if(event.key==='Enter') sendChat()"/>
+      <button onclick="sendChat()" style="background: var(--primary); border: none; border-radius: 12px; padding: 0 20px; color: #fff; font-weight: bold; cursor: pointer;">Send</button>
+    </div>
+  </div>
+</div>
+
+<!-- PAY MODAL -->
+<div class="modal-overlay" id="payModal" onclick="closeModal('payModal')">
+  <div class="modal-card glass-card" onclick="event.stopPropagation()">
+    <div class="modal-top-bar"></div>
+    <div class="modal-header">
+      <div class="modal-title">💳 பேயா-டேட்டா</div>
+      <button class="modal-close" onclick="closeModal('payModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <p style="color:var(--text-secondary);text-align:center;padding:20px 0">Desktop மென்பொருள் பதிவிறக்கம் மற்றும் கட்டணம் செலுத்த 📞 9176264555 அழைக்கவும்.</p>
+      <a href="tel:9176264555" class="btn-glow btn-gold" style="width:100%;display:flex">📞 அழைக்க</a>
+    </div>
+  </div>
+</div>
+
+<script src="js/stars.js"></script>
+<script src="js/groqClient.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>
